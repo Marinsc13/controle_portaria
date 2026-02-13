@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Portaria TechZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🏢 Portaria TechZone</h1>
+    <p>Controle de Acesso</p>
+
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <input type="number" id="hora" placeholder="Hora (0-23)" min="0" max="23">
+
+    <button onclick="verificarAcesso()">Verificar Acesso</button>
+
+    <p id="resultado"></p>
+</div>
+
+<script>
+let autorizados = ["Ana", "Carlos", "Marta", "João"];
+
+function verificarAcesso() {
+    let nomeUsuario = document.getElementById("nome").value;
+    let horaAtual = Number(document.getElementById("hora").value);
+    let resultado = document.getElementById("resultado");
+
+    let estaNaLista = autorizados.includes(nomeUsuario);
+
+    if (estaNaLista && horaAtual < 22) {
+        resultado.innerHTML = "✅ Acesso Permitido. Bem-vindo(a), " + nomeUsuario + "!";
+        resultado.style.color = "green";
+    } else if (!estaNaLista) {
+        resultado.innerHTML = "⛔ Acesso Negado: Usuário não cadastrado.";
+        resultado.style.color = "red";
+    } else {
+        resultado.innerHTML = "⛔ Acesso Negado: Fora do horário permitido (após as 22h).";
+        resultado.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
